@@ -10,7 +10,7 @@ permissions: read-all
 
 jobs:
   tag-action:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     permissions:
       actions: write
       contents: write
