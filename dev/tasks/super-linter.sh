@@ -31,4 +31,4 @@ docker run \
   -e VALIDATE_YAML=true \
   -e VALIDATE_YAML_PRETTIER=true \
   -v "$(pwd)":/tmp/lint \
-  ghcr.io/super-linter/super-linter:slim-v8.0.0
+  ghcr.io/super-linter/super-linter:slim-v9.0.0
