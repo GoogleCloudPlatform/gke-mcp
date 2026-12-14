@@ -55,6 +55,7 @@ func NewRealDeveloperKnowledgeClient(baseURL string, apiKey string, userAgent st
 
 // doPost executes a POST request to the Developer Knowledge API.
 func (c *RealDeveloperKnowledgeClient) doPost(ctx context.Context, path string, reqBody interface{}) (string, error) {
+	// #nosec G125 -- path is a constant API path set by this package's own methods.
 	reqURL, err := url.JoinPath(c.baseURL, path)
 	if err != nil {
 		return "", err
@@ -102,6 +103,7 @@ func (c *RealDeveloperKnowledgeClient) doGet(ctx context.Context, path string, q
 	if err != nil {
 		return "", err
 	}
+	// #nosec G125 -- path is a constant API path set by this package's own methods.
 	parsedURL = parsedURL.JoinPath(path)
 	q := parsedURL.Query()
 	for k, v := range queryParams {
