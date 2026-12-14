@@ -4,7 +4,7 @@ go 1.26.2
 
 require (
 	cloud.google.com/go/container v1.56.1
-	cloud.google.com/go/gkerecommender v1.2.1
+	cloud.google.com/go/gkerecommender v1.3.0
 	cloud.google.com/go/logging v1.21.1
 	cloud.google.com/go/monitoring v1.32.1
 	cloud.google.com/go/recommender v1.21.1

@@ -8,8 +8,8 @@ cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwS
 cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
 cloud.google.com/go/container v1.56.1 h1:qhXiBO+eV5nX8Bkdwnp7173QtupzrZGi8YpBdi5K2BI=
 cloud.google.com/go/container v1.56.1/go.mod h1:TRic4llPJD8368zGAEUrasA0C0gc0J869W6W1XAeXkU=
-cloud.google.com/go/gkerecommender v1.2.1 h1:NQR9dw5chHQqk8Wypd4YNAq6rIk2GbdM1jHJb9mkQ0s=
-cloud.google.com/go/gkerecommender v1.2.1/go.mod h1:m4qLBns08Y4T7fvKDyw/6e3B2QATPkdzjIHxtpph/is=
+cloud.google.com/go/gkerecommender v1.3.0 h1:7Y4a/RM/QF89fajq7as4BFM1Q60GvcHiEQRf8AoZfOs=
+cloud.google.com/go/gkerecommender v1.3.0/go.mod h1:8/QihdSi29vTMLGz885OTaO9I8tJSVIovafKMguEcoo=
 cloud.google.com/go/iam v1.15.1 h1:i6EXLKyIi0Sh72p+5+Fz0PfnzB63bkneVpaBCGrjlWs=
 cloud.google.com/go/iam v1.15.1/go.mod h1:nDJ/rfCzLKyBUY1AeiSQwOAJg/AN7zZ2QmNzRTcK2jM=
 cloud.google.com/go/logging v1.21.1 h1:fvlcl/l7d4b0f3T5Y7u37GeDEPeDEKXN/y/Xs+KluUE=
