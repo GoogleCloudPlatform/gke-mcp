@@ -122,5 +122,21 @@ func Install(_ context.Context, s *mcp.Server, c *config.Config) error {
 		},
 	}, h.describeK8SResource)
 
+	mcp.AddTool(s, &mcp.Tool{
+		Name:        "get_k8s_pod_metrics",
+		Description: "Retrieves live CPU and memory usage metrics for pods in a Kubernetes cluster from the Metrics API (metrics.k8s.io). This is similar to running `kubectl top pod`.",
+		Annotations: &mcp.ToolAnnotations{
+			ReadOnlyHint: true,
+		},
+	}, h.getK8SPodMetrics)
+
+	mcp.AddTool(s, &mcp.Tool{
+		Name:        "get_k8s_node_metrics",
+		Description: "Retrieves live CPU and memory usage metrics for nodes in a Kubernetes cluster from the Metrics API (metrics.k8s.io). This is similar to running `kubectl top node`.",
+		Annotations: &mcp.ToolAnnotations{
+			ReadOnlyHint: true,
+		},
+	}, h.getK8SNodeMetrics)
+
 	return nil
 }

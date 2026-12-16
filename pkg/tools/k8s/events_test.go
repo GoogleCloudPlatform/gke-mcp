@@ -30,6 +30,7 @@ import (
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/kubernetes/fake"
 	"k8s.io/client-go/rest"
+	metricsversioned "k8s.io/metrics/pkg/client/clientset/versioned"
 )
 
 type mockClientProvider struct {
@@ -37,6 +38,7 @@ type mockClientProvider struct {
 	dynamicClient    dynamic.Interface
 	discoveryClient  discovery.DiscoveryInterface
 	kubernetesClient kubernetes.Interface
+	metricsClient    metricsversioned.Interface
 	err              error
 }
 
@@ -58,6 +60,10 @@ func (m *mockClientProvider) DiscoveryClient(_ context.Context, _ string) (disco
 
 func (m *mockClientProvider) KubernetesClient(_ context.Context, _ string) (kubernetes.Interface, error) {
 	return m.kubernetesClient, m.err
+}
+
+func (m *mockClientProvider) MetricsClient(_ context.Context, _ string) (metricsversioned.Interface, error) {
+	return m.metricsClient, m.err
 }
 
 func TestListK8SEventsArgs_Fields(t *testing.T) {

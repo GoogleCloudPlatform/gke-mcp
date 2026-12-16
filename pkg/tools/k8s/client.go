@@ -25,6 +25,7 @@ import (
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
+	metricsversioned "k8s.io/metrics/pkg/client/clientset/versioned"
 )
 
 // Provider defines the interface for providing Kubernetes clients.
@@ -34,6 +35,7 @@ type Provider interface {
 	DynamicClientWithHeaders(ctx context.Context, clusterPath string, headerName, headerValue string) (dynamic.Interface, error)
 	DiscoveryClient(ctx context.Context, clusterPath string) (discovery.DiscoveryInterface, error)
 	KubernetesClient(ctx context.Context, clusterPath string) (kubernetes.Interface, error)
+	MetricsClient(ctx context.Context, clusterPath string) (metricsversioned.Interface, error)
 }
 
 // ClientProvider provides Kubernetes clients for a GKE cluster.
@@ -107,6 +109,15 @@ func (p *ClientProvider) KubernetesClient(ctx context.Context, clusterPath strin
 		return nil, err
 	}
 	return kubernetes.NewForConfig(config)
+}
+
+// MetricsClient returns a metricsversioned.Interface for the given cluster.
+func (p *ClientProvider) MetricsClient(ctx context.Context, clusterPath string) (metricsversioned.Interface, error) {
+	config, err := p.RESTConfig(ctx, clusterPath)
+	if err != nil {
+		return nil, err
+	}
+	return metricsversioned.NewForConfig(config)
 }
 
 // HeaderRoundTripper is an http.RoundTripper that adds a specific header to each request.
