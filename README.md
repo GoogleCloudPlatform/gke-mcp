@@ -106,6 +106,8 @@ Optional configuration:
 - `apply_k8s_manifest`: Applies a Kubernetes manifest to a cluster using server-side apply.
 - `get_k8s_logs`: Gets logs from a Kubernetes container in a pod.
 - `delete_k8s_resource`: Delete a Kubernetes resource from a cluster.
+- `get_k8s_pod_metrics`: Retrieves live CPU and memory usage metrics for pods from the Metrics API.
+- `get_k8s_node_metrics`: Retrieves live CPU and memory usage metrics for nodes from the Metrics API.
 
 ## MCP Prompts
 

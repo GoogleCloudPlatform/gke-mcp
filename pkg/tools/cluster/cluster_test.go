@@ -19,6 +19,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	metricsversioned "k8s.io/metrics/pkg/client/clientset/versioned"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -241,6 +242,10 @@ func (m *mockK8sProvider) DynamicClientWithHeaders(_ context.Context, _ string, 
 
 func (m *mockK8sProvider) DiscoveryClient(_ context.Context, _ string) (discovery.DiscoveryInterface, error) {
 	return m.discoveryClient, m.err
+}
+
+func (m *mockK8sProvider) MetricsClient(_ context.Context, _ string) (metricsversioned.Interface, error) {
+	return nil, m.err
 }
 
 func (m *mockK8sProvider) KubernetesClient(_ context.Context, _ string) (kubernetes.Interface, error) {
