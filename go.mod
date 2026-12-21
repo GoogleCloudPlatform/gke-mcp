@@ -18,7 +18,7 @@ require (
 	github.com/rs/cors v1.11.1
 	github.com/spf13/cobra v1.10.2
 	google.golang.org/adk v1.11.0
-	google.golang.org/api v0.318.0
+	google.golang.org/api v0.319.0
 	google.golang.org/genai v1.82.0
 	google.golang.org/genproto v0.0.0-20261214173527-5f09e1c32006
 	google.golang.org/protobuf v1.36.12
