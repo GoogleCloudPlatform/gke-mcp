@@ -3,11 +3,11 @@ module github.com/GoogleCloudPlatform/gke-mcp
 go 1.27.5
 
 require (
-	cloud.google.com/go/container v1.56.1
-	cloud.google.com/go/gkerecommender v1.3.0
-	cloud.google.com/go/logging v1.21.1
-	cloud.google.com/go/monitoring v1.32.1
-	cloud.google.com/go/recommender v1.21.1
+	cloud.google.com/go/container v1.57.0
+	cloud.google.com/go/gkerecommender v1.4.0
+	cloud.google.com/go/logging v1.22.0
+	cloud.google.com/go/monitoring v1.33.0
+	cloud.google.com/go/recommender v1.22.0
 	github.com/Alcova-AI/adk-anthropic-go v1.0.0
 	github.com/PuerkitoBio/goquery v1.14.0
 	github.com/anthropics/anthropic-sdk-go v1.84.0
@@ -18,7 +18,7 @@ require (
 	github.com/rs/cors v1.11.1
 	github.com/spf13/cobra v1.10.2
 	google.golang.org/adk v1.11.0
-	google.golang.org/api v0.318.0
+	google.golang.org/api v0.319.0
 	google.golang.org/genai v1.82.0
 	google.golang.org/genproto v0.0.0-20261214173527-5f09e1c32006
 	google.golang.org/protobuf v1.36.12
