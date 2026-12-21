@@ -17,7 +17,7 @@ require (
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/rs/cors v1.11.1
 	github.com/spf13/cobra v1.10.2
-	google.golang.org/adk v1.11.0
+	google.golang.org/adk v1.12.0
 	google.golang.org/api v0.319.0
 	google.golang.org/genai v1.85.0
 	google.golang.org/genproto v0.0.0-20261214173527-5f09e1c32006
