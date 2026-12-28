@@ -24,6 +24,10 @@ import (
 
 // RovoCLIExtension registers the server in Rovo CLI's personal MCP configuration.
 func RovoCLIExtension(opts *Options) error {
+	if opts == nil {
+		return fmt.Errorf("opts cannot be nil")
+	}
+
 	dir := filepath.Join(opts.installDir, ".rovo")
 	path := filepath.Join(dir, "mcp.json")
 	config := make(map[string]json.RawMessage)

@@ -865,6 +865,12 @@ func TestClaudeCodeExtensionUserDeclines(t *testing.T) {
 }
 
 func TestRovoCLIExtension(t *testing.T) {
+	t.Run("nil options", func(t *testing.T) {
+		if err := RovoCLIExtension(nil); err == nil {
+			t.Fatal("RovoCLIExtension(nil) returned no error")
+		}
+	})
+
 	for _, tc := range []struct {
 		name, initial string
 		wantErr       bool
@@ -904,8 +910,8 @@ func TestRovoCLIExtension(t *testing.T) {
 				return
 			}
 			var got struct {
-				Other      json.Number
-				MCPServers map[string]map[string]string
+				Other      json.Number                  `json:"other"`
+				MCPServers map[string]map[string]string `json:"mcpServers"`
 			}
 			if err := json.Unmarshal(data, &got); err != nil {
 				t.Fatal(err)
