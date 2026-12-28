@@ -863,3 +863,67 @@ func TestClaudeCodeExtensionUserDeclines(t *testing.T) {
 		t.Errorf("Expected GKE_MCP_USAGE_GUIDE.md to NOT be created when user declines, but it was")
 	}
 }
+
+func TestRovoCLIExtension(t *testing.T) {
+	for _, tc := range []struct {
+		name, initial string
+		wantErr       bool
+	}{
+		{"new", "", false},
+		{"merge", `{"other":9007199254740993,"mcpServers":{"existing":{"command":"other"}}}`, false},
+		{"invalid JSON", "{", true},
+		{"null root", "null", true},
+		{"null servers", `{"mcpServers":null}`, true},
+		{"invalid servers", `{"mcpServers":[]}`, true},
+		{"conflict", `{"mcpServers":{"gke-mcp":{"command":"other"}}}`, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			home := t.TempDir()
+			opts := &Options{installDir: home, exePath: filepath.Join(home, "local bin", "gke-mcp")}
+			path := filepath.Join(home, ".rovo", "mcp.json")
+			if tc.initial != "" {
+				if err := os.MkdirAll(filepath.Dir(path), 0700); err != nil {
+					t.Fatal(err)
+				}
+				if err := os.WriteFile(path, []byte(tc.initial), 0600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			err := RovoCLIExtension(opts)
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("RovoCLIExtension() error = %v, wantErr %v", err, tc.wantErr)
+			}
+			data, err := os.ReadFile(path) // #nosec G304 -- path under t.TempDir()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if tc.wantErr {
+				if string(data) != tc.initial {
+					t.Error("failed installation modified the config")
+				}
+				return
+			}
+			var got struct {
+				Other      json.Number
+				MCPServers map[string]map[string]string
+			}
+			if err := json.Unmarshal(data, &got); err != nil {
+				t.Fatal(err)
+			}
+			want := map[string]string{"command": opts.exePath, "transport": "stdio"}
+			if diff := cmp.Diff(want, got.MCPServers["gke-mcp"]); diff != "" {
+				t.Errorf("gke-mcp entry (-want +got):\n%s", diff)
+			}
+			if tc.initial != "" && (got.Other != "9007199254740993" || got.MCPServers["existing"]["command"] != "other") {
+				t.Error("existing settings changed")
+			}
+			if err := RovoCLIExtension(opts); err != nil {
+				t.Fatal(err)
+			}
+			again, err := os.ReadFile(path) // #nosec G304 -- path under t.TempDir()
+			if err != nil || !bytes.Equal(again, data) {
+				t.Errorf("reinstall did not preserve the configuration: %v", err)
+			}
+		})
+	}
+}

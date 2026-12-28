@@ -78,6 +78,13 @@ var (
 		Run:   runInstallCursorCmd,
 	}
 
+	installRovoCmd = &cobra.Command{
+		Use:   "rovo",
+		Short: "Install the GKE MCP Server into your personal Rovo CLI settings.",
+		Args:  cobra.NoArgs,
+		Run:   runInstallRovoCmd,
+	}
+
 	installClaudeDesktopCmd = &cobra.Command{
 		Use:   "claude-desktop",
 		Short: "Install the GKE MCP Server into your Claude Desktop settings.",
@@ -119,6 +126,7 @@ func init() {
 
 	installCmd.AddCommand(installGeminiCLICmd)
 	installCmd.AddCommand(installCursorCmd)
+	installCmd.AddCommand(installRovoCmd)
 	installCmd.AddCommand(installClaudeDesktopCmd)
 	installCmd.AddCommand(installClaudeCodeCmd)
 
@@ -329,6 +337,17 @@ func runInstallCursorCmd(_ *cobra.Command, _ []string) {
 		log.Fatalf("Failed to install for cursor: %v", err)
 	}
 	fmt.Println("Successfully installed GKE MCP server as a cursor MCP server.")
+}
+
+func runInstallRovoCmd(_ *cobra.Command, _ []string) {
+	opts, err := installOptions()
+	if err != nil {
+		log.Fatalf("Failed to get install options: %v", err)
+	}
+	if err := install.RovoCLIExtension(opts); err != nil {
+		log.Fatalf("Failed to install for Rovo CLI: %v", err)
+	}
+	fmt.Println("Successfully installed GKE MCP server for Rovo CLI.")
 }
 
 func runInstallClaudeDesktopCmd(_ *cobra.Command, _ []string) {
